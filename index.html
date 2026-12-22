@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-22-65">
+<meta name="app-version" content="2026-12-22-66">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -1338,10 +1338,6 @@ fill.setAttribute("aria-hidden","true");stage.insertBefore(fill,stage.firstChild
     <div class="kids-screen" id="kidsHome">
       <div class="kids-head"><h2>🌈 각반 목록</h2><p id="kidsTotal">우리 반을 선택해요!</p></div>
       <div class="class-list" id="classList"></div>
-      <div class="kids-actions">
-        <button type="button" class="btn sky" data-kids-action="add">➕ 아이 추가하기</button>
-        <button type="button" class="btn" data-kids-action="stamp">💮 도장 주기</button>
-      </div>
     </div>
     <div class="kids-screen" id="kidsClass" hidden>
       <div class="kids-head-row">
@@ -1349,10 +1345,6 @@ fill.setAttribute("aria-hidden","true");stage.insertBefore(fill,stage.firstChild
         <div class="kids-head"><h2 id="kidsClassTitle"></h2><p id="kidsClassCount"></p></div>
       </div>
       <div class="kid-list" id="kidList"></div>
-      <div class="kids-actions">
-        <button type="button" class="btn sky" data-kids-action="add-class">➕ 이 반 아이 추가</button>
-        <button type="button" class="btn" data-kids-action="stamp">💮 도장 주기</button>
-      </div>
     </div>
     <div class="kids-screen" id="kidsStamp" hidden>
       <div class="kids-head-row">
@@ -2539,7 +2531,7 @@ function renderClassList(){
     :"아직 등록된 아이가 없어요";
   var box=$("kidList"),top=box.scrollTop;
   if(!list.length){
-    box.innerHTML='<div class="kids-empty">🐰<br>아직 이 반 아이가 없어요.<br>아래 아이 추가하기로 넣어 주세요!</div>';
+    box.innerHTML='<div class="kids-empty">🐰<br>아직 이 반 아이가 없어요.</div>';
     return;
   }
   box.innerHTML=list.map(function(k){
