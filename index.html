@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-22-48">
+<meta name="app-version" content="2026-12-22-49">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>세계로 중앙교회 성경 마을</title>
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.json?v=2026-12-22-49">
 <!-- 아이콘 자리: icon-192.png / icon-512.png 를 나중에 만들어 같은 폴더에 넣으세요 -->
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2026-12-22-49">
+<link rel="apple-touch-icon" href="icon-192.png?v=2026-12-22-49">
 <meta name="theme-color" content="#7ec850">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&display=swap" rel="stylesheet">
@@ -1035,21 +1035,33 @@ fill.setAttribute("aria-hidden","true");stage.insertBefore(fill,stage.firstChild
 </div></nav>
 
 <script>
-/* 캐시 방지·최신 화면 자동 확인. 수정할 때는 위 app-version 숫자도 함께 올려 주세요. */
+/* 캐시 방지·최신 화면 자동 확인. 여기서 수정해 깃허브에 반영하면 스마트폰에서 앱을 열 때
+   최신 app-version을 확인해 새 버전이면 자동으로 새로고침합니다. 수정할 때는 위 app-version 숫자도 함께 올려 주세요. */
 (function(){var VERSION=(document.querySelector('meta[name="app-version"]')||{}).content||"";
-var lastCheck=0,typing=false;
-document.addEventListener("input",function(){typing=true},true);
+var lastCheck=0,lastInput=0,checking=false;
+document.addEventListener("input",function(){lastInput=Date.now()},true);
+function newer(a,b){var x=a.split("-"),y=b.split("-");for(var i=0;i<Math.max(x.length,y.length);i++){var n=parseInt(x[i],10)||0,m=parseInt(y[i],10)||0;if(n!==m)return n>m}return false}
+function busy(){if(window.saving)return true;
+var w=document.getElementById("writeInput"),c=document.getElementById("contentText");
+if((w&&w.value.trim())||(c&&c.value.trim()))return true;
+var a=document.activeElement;
+if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&Date.now()-lastInput<20000)return true;
+return false}
 function clearStored(){var jobs=[];try{if("caches" in window)jobs.push(caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}))}catch(e){}
 try{if("serviceWorker" in navigator&&navigator.serviceWorker.getRegistrations)jobs.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}))}catch(e){}
 return Promise.all(jobs).catch(function(){})}
-function check(){if(!/^https?:$/.test(location.protocol))return;var now=Date.now();if(now-lastCheck<5000)return;lastCheck=now;
-fetch(location.pathname+"?_check="+now,{cache:"no-store",credentials:"same-origin"}).then(function(r){return r.ok?r.text():null}).then(function(html){if(!html)return;
+function check(){if(!/^https?:$/.test(location.protocol)||checking)return;var now=Date.now();if(now-lastCheck<5000)return;lastCheck=now;checking=true;
+fetch(location.pathname+"?_check="+now,{cache:"no-store",credentials:"same-origin",headers:{"Range":"bytes=0-8191","Cache-Control":"no-cache"}}).then(function(r){return r.ok?r.text():null}).then(function(html){checking=false;if(!html)return;
 var m=html.match(/name="app-version" content="([^"]+)"/);var v=m?m[1]:"";
-if(v&&v!==VERSION&&!typing&&!window.saving){
+if(v&&newer(v,VERSION)&&!busy()){
 try{if(sessionStorage.getItem("pilsa-tried-ver")===v)return;sessionStorage.setItem("pilsa-tried-ver",v)}catch(e){}
-clearStored().then(function(){location.replace(location.pathname+"?_v="+Date.now()+location.hash)})}}).catch(function(){})}
-check();document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});
-window.addEventListener("focus",check);setInterval(check,60000);})();
+clearStored().then(function(){location.replace(location.pathname+"?_v="+encodeURIComponent(v)+"-"+Date.now()+location.hash)})}}).catch(function(){checking=false})}
+check();
+document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});
+window.addEventListener("focus",check);
+window.addEventListener("pageshow",check);
+window.addEventListener("online",check);
+setInterval(check,45000);})();
 </script>
 
 <script>
