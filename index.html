@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-22-14">
+<meta name="app-version" content="2026-12-22-15">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -452,6 +452,104 @@ input::placeholder,textarea::placeholder{font-family:'굴림',Gulim,'Apple SD Go
 #gateStart:disabled{color:#fff;text-shadow:0 2px 0 rgba(146,84,20,.9),0 4px 10px rgba(120,62,0,.5);
   font-family:'Gaegu','Jua',sans-serif!important;font-weight:700!important;font-size:clamp(26px,7.4vw,38px)!important}
 .gate-msg{top:70.6%}
+
+/* ===== 모든 창·아이콘·카드·버튼 2.5D 젤리 스타일 (2026-12-22-15) =====
+   반 2D 반 3D: 둥글고 볼록한 형태, 파스텔 그라데이션, 위쪽 광택,
+   아래쪽 음영과 깊은 그림자, hover 통통 떠오름, 클릭 눌림을
+   홈·필사·도장·친구·설정 모든 창에 똑같이 적용한다. */
+section{perspective:900px}
+h2,.label,.verse,.sign p{text-shadow:0 2px 0 rgba(255,255,255,.85),0 4px 10px rgba(90,70,30,.22)}
+.card,.friend,.rank,.rowline,.preview,.stat,.cal .day,.gate-pw{
+  position:relative;
+  border:4px solid rgba(255,255,255,.96);
+  border-radius:32px;
+  background:
+    radial-gradient(ellipse 120% 65% at 50% -12%,rgba(255,255,255,.98) 0%,rgba(255,255,255,.35) 42%,rgba(255,255,255,0) 68%),
+    linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(255,248,231,.92) 58%,rgba(255,236,205,.9) 100%);
+  box-shadow:
+    0 9px 0 rgba(146,104,52,.16),
+    0 22px 34px rgba(82,105,55,.28),
+    0 4px 10px rgba(90,60,20,.14),
+    inset 0 4px 0 rgba(255,255,255,.95),
+    inset 0 -12px 20px rgba(255,190,105,.2),
+    inset 4px 0 12px rgba(255,255,255,.35),
+    inset -4px 0 12px rgba(190,140,70,.1);
+  transition:transform .22s cubic-bezier(.34,1.8,.5,1),box-shadow .22s ease,filter .22s ease;
+}
+.card::before,.friend::before,.rank::before,.preview::before{
+  content:"";position:absolute;left:18px;right:18px;top:8px;height:34%;pointer-events:none;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,0));
+  filter:blur(1px);opacity:.75;
+}
+.friend:nth-child(odd),.rank:nth-child(odd){
+  background:radial-gradient(ellipse 120% 65% at 50% -12%,rgba(255,255,255,.98),rgba(255,255,255,0) 62%),linear-gradient(180deg,#fff7fb,#ffe7f1 62%,#ffd9e8);
+}
+.friend:nth-child(even),.rank:nth-child(even){
+  background:radial-gradient(ellipse 120% 65% at 50% -12%,rgba(255,255,255,.98),rgba(255,255,255,0) 62%),linear-gradient(180deg,#f4fbff,#e2f4ff 62%,#cdeeff);
+}
+.rank.me{background:radial-gradient(ellipse 120% 65% at 50% -12%,rgba(255,255,255,.98),rgba(255,255,255,0) 62%),linear-gradient(180deg,#f2fff0,#dcf7dc 62%,#c4efc9)}
+.rowline{border-radius:24px;background:radial-gradient(ellipse 120% 80% at 50% -20%,rgba(255,255,255,.98),rgba(255,255,255,0) 65%),linear-gradient(180deg,#fffdf7,#fff3dc)}
+.preview{border-style:solid;border-color:rgba(255,255,255,.96);box-shadow:0 8px 0 rgba(220,120,160,.16),0 18px 28px rgba(150,90,120,.22),inset 0 4px 0 #fff,inset 0 -10px 18px rgba(255,178,205,.24)}
+.stat{border-radius:28px}
+.stat.s1{background:radial-gradient(ellipse 120% 75% at 50% -15%,#fff,rgba(255,255,255,0) 58%),linear-gradient(180deg,#ffe9f2,#ffc9dc 65%,#ffb0ca)!important}
+.stat.s2{background:radial-gradient(ellipse 120% 75% at 50% -15%,#fff,rgba(255,255,255,0) 58%),linear-gradient(180deg,#fff8d6,#ffe89a 65%,#ffd76e)!important}
+.stat.s3{background:radial-gradient(ellipse 120% 75% at 50% -15%,#fff,rgba(255,255,255,0) 58%),linear-gradient(180deg,#eaffea,#c2efc9 65%,#9fe3aa)!important}
+.btn,.tab,.tbtn,.delbtn,#musicBtn{
+  position:relative;
+  border:3px solid rgba(255,255,255,.88);
+  box-shadow:0 8px 0 rgba(120,70,40,.28),0 16px 26px rgba(90,70,40,.28),inset 0 4px 0 rgba(255,255,255,.82),inset 0 -9px 14px rgba(90,40,20,.18);
+  transition:transform .2s cubic-bezier(.34,2,.5,1),box-shadow .18s ease,filter .18s ease;
+  text-shadow:0 2px 0 rgba(90,45,20,.28),0 3px 8px rgba(90,45,20,.22);
+}
+.btn{background:radial-gradient(ellipse 110% 80% at 50% -18%,rgba(255,255,255,.95),rgba(255,255,255,0) 52%),linear-gradient(180deg,#ffc2d6,#ff8fb2 52%,#f45d92);box-shadow:0 8px 0 #c93d70,0 18px 28px rgba(220,90,140,.42),inset 0 4px 0 rgba(255,255,255,.85),inset 0 -10px 16px rgba(160,35,85,.28)}
+.btn.green{background:radial-gradient(ellipse 110% 80% at 50% -18%,rgba(255,255,255,.95),rgba(255,255,255,0) 52%),linear-gradient(180deg,#b8ef8d,#6fca72 52%,#3d9950);box-shadow:0 8px 0 #2c7a3e,0 18px 28px rgba(80,170,90,.42),inset 0 4px 0 rgba(255,255,255,.85),inset 0 -10px 16px rgba(30,105,50,.28)}
+.btn.sky{background:radial-gradient(ellipse 110% 80% at 50% -18%,rgba(255,255,255,.95),rgba(255,255,255,0) 52%),linear-gradient(180deg,#c2ecff,#7fd0f2 52%,#45a8d4);box-shadow:0 8px 0 #2f83ad,0 18px 28px rgba(90,170,220,.42),inset 0 4px 0 rgba(255,255,255,.85),inset 0 -10px 16px rgba(35,105,150,.28)}
+.tab{background:radial-gradient(ellipse 110% 85% at 50% -20%,#fff,rgba(255,255,255,0) 55%),linear-gradient(180deg,#fffdf7,#ffefcf 65%,#ffe1ae)}
+.tab.on{background:radial-gradient(ellipse 110% 85% at 50% -20%,rgba(255,255,255,.95),rgba(255,255,255,0) 55%),linear-gradient(180deg,#b8ef8d,#6fca72 55%,#3d9950);box-shadow:0 8px 0 #2c7a3e,0 16px 26px rgba(80,170,90,.4),inset 0 4px 0 rgba(255,255,255,.85),inset 0 -9px 14px rgba(30,105,50,.28)}
+.tbtn{background:radial-gradient(ellipse 110% 85% at 50% -20%,#fff,rgba(255,255,255,0) 55%),linear-gradient(180deg,#f6edff,#ddc8ff 65%,#c9a7f5);box-shadow:0 6px 0 #9b6fe0,0 12px 20px rgba(140,95,220,.32),inset 0 3px 0 rgba(255,255,255,.9),inset 0 -7px 11px rgba(110,65,190,.24)}
+.delbtn{background:radial-gradient(ellipse 110% 85% at 50% -20%,#fff,rgba(255,255,255,0) 55%),linear-gradient(180deg,#fff0f6,#ffd0e1 65%,#ffb3c9);box-shadow:0 6px 0 #e58aad,0 12px 20px rgba(220,110,155,.3),inset 0 3px 0 rgba(255,255,255,.9),inset 0 -7px 11px rgba(190,70,115,.22)}
+.btn:active,.tab:active,.tbtn:active,.delbtn:active,#musicBtn:active{transform:translateY(5px) scale(.985);filter:brightness(.98)}
+textarea,input[type=text],input[type=password],input[type=date],select{
+  border:4px solid rgba(255,255,255,.96);border-radius:26px;
+  background:radial-gradient(ellipse 120% 80% at 50% -25%,#fff,rgba(255,255,255,0) 58%),linear-gradient(180deg,#fffefb,#fff6e4);
+  box-shadow:0 7px 0 rgba(190,140,80,.16),0 14px 24px rgba(120,90,50,.18),inset 0 5px 12px rgba(190,140,80,.16),inset 0 -4px 0 rgba(255,255,255,.9);
+  transition:transform .2s cubic-bezier(.34,1.8,.5,1),box-shadow .2s ease,border-color .2s ease;
+}
+textarea:focus,input[type=text]:focus,input[type=password]:focus,input[type=date]:focus,select:focus{
+  border-color:#ffb3c9;transform:translateY(-2px);
+  box-shadow:0 10px 0 rgba(220,120,160,.18),0 20px 30px rgba(190,100,140,.24),0 0 0 5px rgba(255,179,201,.32),inset 0 5px 12px rgba(190,140,80,.14);
+}
+input[type=file]{border:3px dashed rgba(255,255,255,.95);border-radius:22px;padding:12px;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,243,220,.9));box-shadow:0 7px 0 rgba(190,140,80,.15),inset 0 3px 0 #fff}
+.bar{height:24px;border:4px solid rgba(255,255,255,.96);background:linear-gradient(180deg,#f7ead2,#ecd9b8);box-shadow:0 6px 0 rgba(170,125,70,.16),inset 0 5px 9px rgba(120,85,40,.22),inset 0 -3px 0 rgba(255,255,255,.85)}
+.bar>i{background:radial-gradient(ellipse 120% 90% at 50% -30%,rgba(255,255,255,.95),rgba(255,255,255,0) 55%),linear-gradient(90deg,#ffd94d,#ff9ec4 55%,#7ed957);box-shadow:inset 0 3px 0 rgba(255,255,255,.8),inset 0 -5px 8px rgba(90,60,20,.18)}
+.cal .dow{border:3px solid rgba(255,255,255,.9);border-radius:16px;box-shadow:0 5px 0 rgba(100,75,45,.2),inset 0 3px 0 rgba(255,255,255,.75),inset 0 -6px 10px rgba(70,45,20,.16);text-shadow:0 2px 0 rgba(90,55,25,.25)}
+.cal .day{border-radius:20px;background:radial-gradient(ellipse 120% 80% at 50% -20%,#fff,rgba(255,255,255,0) 60%),linear-gradient(180deg,#fff,#fdf0d4);box-shadow:0 6px 0 rgba(146,104,52,.17),0 12px 18px rgba(100,80,45,.16),inset 0 3px 0 #fff,inset 0 -7px 11px rgba(235,185,105,.2)}
+.cal .day.done{background:radial-gradient(ellipse 120% 80% at 50% -20%,#fff,rgba(255,255,255,0) 60%),linear-gradient(180deg,#ffe9f2,#ffc2d6 70%,#ffa9c6)}
+.cal .day.today{box-shadow:0 6px 0 rgba(190,130,30,.25),0 0 0 4px #ffc94d,0 14px 22px rgba(220,160,40,.3),inset 0 3px 0 #fff}
+.tstamp,.mebadge{border:3px solid rgba(255,255,255,.9);box-shadow:0 6px 0 rgba(90,60,140,.3),0 12px 20px rgba(120,85,190,.3),inset 0 3px 0 rgba(255,255,255,.8),inset 0 -6px 10px rgba(70,40,130,.24)}
+.mebadge{background:radial-gradient(ellipse 120% 90% at 35% -20%,#eaffea,rgba(255,255,255,0) 55%),linear-gradient(180deg,#8fe388,#37b24d)}
+.sign{border:4px solid rgba(255,255,255,.94);box-shadow:0 8px 0 rgba(120,85,45,.18),0 18px 28px rgba(90,70,40,.28),inset 0 4px 0 rgba(255,255,255,.9),inset 0 -8px 14px rgba(230,180,105,.22)}
+.navin{border:4px solid rgba(255,255,255,.96);border-radius:38px;background:radial-gradient(ellipse 120% 90% at 50% -30%,rgba(255,255,255,.98),rgba(255,255,255,0) 58%),linear-gradient(180deg,rgba(255,253,247,.96),rgba(255,241,214,.94));box-shadow:0 10px 0 rgba(120,90,50,.16),0 24px 36px rgba(75,100,55,.34),inset 0 4px 0 #fff,inset 0 -10px 18px rgba(240,195,120,.22)}
+.navbtn{transition:transform .2s cubic-bezier(.34,2,.5,1)}
+.navbtn .ic{border:3px solid rgba(255,255,255,.92);border-radius:21px;box-shadow:0 7px 0 rgba(80,60,35,.24),0 14px 22px rgba(90,70,40,.26),inset 0 5px 0 rgba(255,255,255,.82),inset 0 -10px 14px rgba(70,45,20,.18);transition:transform .22s cubic-bezier(.34,2.2,.5,1),box-shadow .2s ease,filter .2s ease}
+.ic-home{background:radial-gradient(ellipse 120% 85% at 50% -20%,rgba(255,255,255,.95),rgba(255,255,255,0) 55%),linear-gradient(180deg,#ffc2d6,#ff7ba9 62%,#f45d92)}
+.ic-write{background:radial-gradient(ellipse 120% 85% at 50% -20%,rgba(255,255,255,.95),rgba(255,255,255,0) 55%),linear-gradient(180deg,#b8ef8d,#58b368 62%,#3d9950)}
+.ic-stamp{background:radial-gradient(ellipse 120% 85% at 50% -20%,rgba(255,255,255,.95),rgba(255,255,255,0) 55%),linear-gradient(180deg,#ffeeb0,#ffc94d 62%,#f5a623)}
+.ic-friend{background:radial-gradient(ellipse 120% 85% at 50% -20%,rgba(255,255,255,.95),rgba(255,255,255,0) 55%),linear-gradient(180deg,#c2ecff,#6ec6e8 62%,#45a8d4)}
+.ic-set{background:radial-gradient(ellipse 120% 85% at 50% -20%,rgba(255,255,255,.95),rgba(255,255,255,0) 55%),linear-gradient(180deg,#e4d2ff,#b388e8 62%,#9668d8)}
+.navbtn.on .ic{transform:translateY(-8px) scale(1.13);filter:saturate(1.12) brightness(1.04);box-shadow:0 11px 0 rgba(80,60,35,.22),0 20px 28px rgba(90,70,40,.3),0 0 20px rgba(255,220,130,.55),inset 0 5px 0 rgba(255,255,255,.9),inset 0 -10px 14px rgba(70,45,20,.16)}
+.navbtn:active .ic{transform:translateY(4px) scale(.95)}
+#musicBtn{background:radial-gradient(ellipse 120% 90% at 50% -25%,rgba(255,255,255,.98),rgba(255,255,255,0) 55%),linear-gradient(180deg,#ffeeb0,#ffc94d 62%,#f5a623);box-shadow:0 7px 0 #d99a1f,0 16px 26px rgba(200,150,40,.42),inset 0 4px 0 rgba(255,255,255,.88),inset 0 -9px 14px rgba(170,105,10,.24)}
+.bigstamp{filter:drop-shadow(0 10px 12px rgba(150,90,40,.32))}
+@media (hover:hover){
+  .card:hover,.friend:hover,.rank:hover,.rowline:hover,.stat:hover,.cal .day:hover{transform:translateY(-4px) scale(1.012);filter:brightness(1.025)}
+  .btn:hover,.tab:hover,.tbtn:hover,.delbtn:hover,#musicBtn:hover{transform:translateY(-4px) scale(1.018);filter:brightness(1.06)}
+  .navbtn:hover .ic{transform:translateY(-7px) scale(1.1) rotate(-2deg);filter:brightness(1.06)}
+  .navbtn.on:hover .ic{transform:translateY(-10px) scale(1.15) rotate(2deg)}
+}
+@media (prefers-reduced-motion:reduce){
+  .card,.friend,.rank,.rowline,.stat,.cal .day,.btn,.tab,.tbtn,.delbtn,.navbtn,.navbtn .ic,#musicBtn{transition:none}
+}
 </style>
 </head>
 <body>
