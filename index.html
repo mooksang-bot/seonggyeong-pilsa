@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-22-63">
+<meta name="app-version" content="2026-12-22-64">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -1157,17 +1157,17 @@ body.teachers-full .teachers-roster{top:4px;
 .kids-back{flex:none;border:3px solid #fff;cursor:pointer;font-family:'Jua';font-size:19px;color:#2e7d4f;
   background:linear-gradient(180deg,#fff,#eaffea);border-radius:999px;padding:9px 16px;
   box-shadow:0 5px 0 rgba(70,140,80,.45),0 10px 18px rgba(90,140,80,.28)}
-.class-list{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.class-list{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
 .class-row{flex:1;min-height:0;width:100%;display:flex;align-items:center;gap:14px;cursor:pointer;text-align:left;
   font-family:'Jua';color:#4a3517;border:3px solid #fff;border-radius:26px;padding:6px 16px 6px 10px;
   box-shadow:0 6px 0 rgba(120,90,40,.20),0 14px 24px rgba(90,120,60,.22),inset 0 3px 0 #fff,inset 0 -8px 14px rgba(255,255,255,.35);
   transition:transform .15s}
 .class-row:hover,.class-row:focus-visible{transform:translateY(-2px) scale(1.01);outline:none}
 .class-row:active{transform:translateY(3px)}
-.class-icon{flex:none;width:min(58px,7dvh);height:min(58px,7dvh);border-radius:50%;display:flex;align-items:center;justify-content:center;
+.class-icon{flex:none;width:min(54px,6dvh);height:min(54px,6dvh);border-radius:50%;display:flex;align-items:center;justify-content:center;
   font-size:34px;background:radial-gradient(circle at 35% 28%,#fff,rgba(255,255,255,.35) 55%,rgba(255,255,255,0));
   border:3px solid #fff;box-shadow:0 5px 10px rgba(90,60,30,.25),inset 0 3px 0 #fff}
-.class-name{flex:1;min-width:0;font-size:clamp(24px,4dvh,30px);line-height:1.15;white-space:nowrap}
+.class-name{flex:1;min-width:0;font-size:clamp(22px,3.6dvh,30px);line-height:1.15;white-space:nowrap}
 .class-count{flex:none;font-size:21px;color:#2e7d4f;background:rgba(255,255,255,.92);border:2px solid #fff;
   border-radius:999px;padding:3px 14px;box-shadow:0 3px 0 rgba(70,140,80,.35)}
 .class-chev{flex:none;font-size:26px;color:rgba(90,70,40,.55)}
@@ -1179,6 +1179,8 @@ body.teachers-full .teachers-roster{top:4px;
 .class-row.c5{background:linear-gradient(180deg,#fff4d6,#ffe29a)}
 .class-row.c6{background:linear-gradient(180deg,#dcf7e3,#a9dfb5)}
 .class-row.c7{background:linear-gradient(180deg,#fff0f6,#ffd3e4)}
+.class-row.c8{background:linear-gradient(180deg,#e6fbf3,#a9e8cf)}
+.class-row.c9{background:linear-gradient(180deg,#f3f0ff,#d8ccff)}
 .kids-actions{flex:none;display:flex;gap:10px;margin-top:10px}
 .kids-actions .btn{margin:0;flex:1;font-size:21px;padding:13px 4px;white-space:nowrap}
 .kid-list{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
@@ -1424,7 +1426,7 @@ fill.setAttribute("aria-hidden","true");stage.insertBefore(fill,stage.firstChild
       <div><label>전화번호<input type="tel" id="tdPhone" placeholder="010-0000-0000" autocomplete="off"></label></div>
       <div><label>생일<input type="date" id="tdBirthday"></label></div>
       <div class="full"><label>맡은 학년<input type="text" id="tdGrade" placeholder="예) 3학년" list="tdGradeList" autocomplete="off"></label>
-      <datalist id="tdGradeList"><option value="유치부"></option><option value="1학년"></option><option value="2학년"></option><option value="3학년"></option><option value="4학년"></option><option value="5학년"></option><option value="6학년"></option><option value="전체"></option></datalist></div>
+      <datalist id="tdGradeList"><option value="유치부"></option><option value="1학년"></option><option value="2학년"></option><option value="3학년"></option><option value="4학년"></option><option value="5학년 A반"></option><option value="5학년 B반"></option><option value="6학년 A반"></option><option value="6학년 B반"></option><option value="전체"></option></datalist></div>
     </div>
     <div class="td-actions">
       <button type="button" class="btn sky" id="tdBack">← 선생님들</button>
@@ -1456,7 +1458,8 @@ fill.setAttribute("aria-hidden","true");stage.insertBefore(fill,stage.firstChild
         <option value="">학년 미정</option><option value="유치부">유치부</option>
         <option value="1학년">1학년</option><option value="2학년">2학년</option>
         <option value="3학년">3학년</option><option value="4학년">4학년</option>
-        <option value="5학년">5학년</option><option value="6학년">6학년</option>
+        <option value="5학년 A반">5학년 A반</option><option value="5학년 B반">5학년 B반</option>
+        <option value="6학년 A반">6학년 A반</option><option value="6학년 B반">6학년 B반</option>
       </select></label></div>
     </div>
     <div class="td-actions">
@@ -1741,14 +1744,14 @@ function childGradeInfo(x){
     name=String(x.name||x.childName||"").trim();
     grade=String(x.grade||x.schoolGrade||x.classGrade||x.year||"").trim();
   }else name=String(x||"").trim();
-  var m=name.match(/^([1-6])\s*학년\s*[-:·]?\s*(.+)$/);
-  if(m){grade=m[1]+"학년";name=m[2].trim()}
+  var m=name.match(/^([1-6])\s*학년\s*([ABab])?\s*반?\s*[-:·]?\s*(.+)$/);
+  if(m){grade=m[1]+"학년"+(m[2]?" "+m[2].toUpperCase()+"반":"");name=m[3].trim()}
   else{
-    m=name.match(/^(.+?)\s*[\(\[]\s*([1-6])\s*학년\s*[\)\]]$/);
-    if(m){name=m[1].trim();grade=m[2]+"학년"}
+    m=name.match(/^(.+?)\s*[\(\[]\s*([1-6])\s*학년\s*([ABab])?\s*반?\s*[\)\]]$/);
+    if(m){name=m[1].trim();grade=m[2]+"학년"+(m[3]?" "+m[3].toUpperCase()+"반":"")}
     else{
-      m=name.match(/^(.+?)\s*[-·]\s*([1-6])\s*학년$/);
-      if(m){name=m[1].trim();grade=m[2]+"학년"}
+      m=name.match(/^(.+?)\s*[-·]\s*([1-6])\s*학년\s*([ABab])?\s*반?$/);
+      if(m){name=m[1].trim();grade=m[2]+"학년"+(m[3]?" "+m[3].toUpperCase()+"반":"")}
       else{
         m=name.match(/^(유치부|유치원|유아부)\s*[-:·]?\s*(.+)$/);
         if(m){grade=m[1];name=m[2].trim()}
@@ -1757,7 +1760,8 @@ function childGradeInfo(x){
   }
   if(/^[1-6]$/.test(grade))grade+="학년";
   else{
-    m=grade.match(/([1-6])\s*학년/);if(m)grade=m[1]+"학년";
+    m=grade.match(/([1-6])\s*학년\s*([ABab])?\s*반?/);
+    if(m)grade=m[1]+"학년"+(m[2]?" "+m[2].toUpperCase()+"반":"");
   }
   return {name:name,grade:grade};
 }
@@ -1778,7 +1782,7 @@ function renderGradeRoster(){
     box.innerHTML='<p class="hint">학년 정보가 없어 이름 목록으로 보여줘요 🐰</p>'+namePills(kids);
     return;
   }
-  var order=["유아부","유치원","유치부","1학년","2학년","3학년","4학년","5학년","6학년"];
+  var order=["유아부","유치원","유치부","1학년","2학년","3학년","4학년","5학년 A반","5학년 B반","6학년 A반","6학년 B반"];
   var groups={};
   kids.forEach(function(x){
     var g=x.grade||"학년 미정";
@@ -1795,6 +1799,7 @@ function renderGradeRoster(){
     return ia-ib;
   });
   box.innerHTML=labels.map(function(g){
+    groups[g].sort(function(a,b){return a.name.localeCompare(b.name,"ko")});
     return '<div class="grade-group"><h3>'+esc(g)+' <span class="meta">'+groups[g].length+'명</span></h3>'+
       namePills(groups[g])+'</div>';
   }).join("");
@@ -2358,8 +2363,10 @@ renderRoster();
 </script>
 
 <script>
-/* ===== 아이들 각반 목록·학년 아이들·아이 정보 (2026-12-22-63) =====
+/* ===== 아이들 각반 목록·학년 아이들·아이 정보 (2026-12-22-64) =====
    승인 그림 순서 그대로: 각반 목록 → 학년 아이들 → 아이 정보.
+   마스터님이 주신 각반 명단은 앱 기본 명단으로 넣어 모든 기기에서
+   이름이 보이고, 이름은 가나다 순으로 정렬해 표시합니다.
    설정에 등록된 아이(state.children)는 이름·학년만 연결하고,
    사진·연락처·생일과 여기서 추가한 아이는 localStorage(이 기기)에만
    저장해 Firebase 동기화 데이터(state)에 넣지 않습니다. */
@@ -2367,8 +2374,20 @@ renderRoster();
 "use strict";
 var CLASSES=[
   {grade:"유치부",icon:"🧸"},{grade:"1학년",icon:"🍎"},{grade:"2학년",icon:"🍇"},
-  {grade:"3학년",icon:"🐱"},{grade:"4학년",icon:"🐦"},{grade:"5학년",icon:"🐣"},
-  {grade:"6학년",icon:"🐸"}];
+  {grade:"3학년",icon:"🐱"},{grade:"4학년",icon:"🐦"},
+  {grade:"5학년 A반",icon:"🐣"},{grade:"5학년 B반",icon:"🐥"},
+  {grade:"6학년 A반",icon:"🐸"},{grade:"6학년 B반",icon:"🐢"}];
+/* 마스터님이 주신 기본 명단 (2026-12-22). 사진·연락처·생일은 비워 두고
+   개인 정보 화면에서 입력하면 이 기기에 저장됩니다. */
+var DEFAULT_KIDS=[
+  {grade:"6학년 A반",names:["양예하","김하연","이하움","송하윤"]},
+  {grade:"6학년 B반",names:["김은지","지하윤","송하율","김한빛"]},
+  {grade:"5학년 A반",names:["정승현","최진후","박서우","문하율","최연아"]},
+  {grade:"5학년 B반",names:["이라엘","김서하","정시호","이다은","나예인"]},
+  {grade:"4학년",names:["신수민","양기윤","이하엘","박재윤","이루다","서윤우"]},
+  {grade:"2학년",names:["김서윤","신비","송서린","양소윤"]},
+  {grade:"1학년",names:["김시온","김소을","김심온","정하은","서현수"]}
+];
 var KEY="pilsa-child-profiles-v1";
 var store={profiles:{},added:[]};
 var screen="home",currentGrade="",currentId="",isNew=false,pendingPhoto="";
@@ -2387,8 +2406,13 @@ function saveStore(){
 function normGrade(g){
   g=String(g||"").trim();
   if(g==="유치원"||g==="유아부")return "유치부";
-  if(/^[1-6]$/.test(g))return g+"학년";
-  var m=g.match(/([1-6])\s*학년/);if(m)return m[1]+"학년";
+  if(/^[1-4]$/.test(g))return g+"학년";
+  var m=g.match(/([1-6])\s*학년\s*([ABab])?\s*반?/)||g.match(/^([56])\s*([ABab])\s*반?$/);
+  if(m){
+    if(m[1]==="5"||m[1]==="6")
+      return m[2]?(m[1]+"학년 "+m[2].toUpperCase()+"반"):"";
+    return m[1]+"학년";
+  }
   if(g.indexOf("유치")>=0)return "유치부";
   return "";
 }
@@ -2410,9 +2434,23 @@ function rosterKids(){
   });
   return out;
 }
+function defaultKids(){
+  var out=[];
+  DEFAULT_KIDS.forEach(function(c){
+    c.names.forEach(function(name){
+      out.push({id:"default:"+c.grade+"|"+name,name:name,grade:c.grade,origin:"default"});
+    });
+  });
+  return out;
+}
 function allKids(){
   reloadStore();
-  var out=rosterKids();
+  var out=defaultKids();
+  var defaultNames={};
+  out.forEach(function(k){defaultNames[k.name]=true});
+  rosterKids().forEach(function(k){
+    if(!defaultNames[k.name])out.push(k);
+  });
   store.added.forEach(function(id){
     var p=store.profiles[id];
     if(p&&String(p.name||"").trim())
@@ -2455,7 +2493,7 @@ function renderKids(){
       '<span class="class-chev">›</span></button>';
   });
   if(counts[""])rows.push(
-    '<button type="button" class="class-row c7" data-kids-class="" aria-label="학년 미정 아이들 보기">'+
+    '<button type="button" class="class-row c9" data-kids-class="" aria-label="학년 미정 아이들 보기">'+
     '<span class="class-icon">🐰</span><span class="class-name">학년 미정</span>'+
     '<span class="class-count">👧 '+counts[""]+'명</span><span class="class-chev">›</span></button>');
   $("classList").innerHTML=rows.join("");
@@ -2511,7 +2549,7 @@ function fillDetail(kid){
   $("kdPhoto").src=photo||defaultPhoto();
   $("kdPhotoRemove").hidden=!photo;
   $("kdTitle").textContent=kid?kid.name:"새 아이";
-  $("kdRole").textContent="🌸 "+(grade?grade+" 반":"학년 미정");
+  $("kdRole").textContent="🌸 "+(grade?(grade.indexOf("반")>=0?grade:grade+" 반"):"학년 미정");
   var chip=$("kdGradeChip");
   chip.hidden=!grade;
   chip.textContent=grade?("🎒 "+grade):"";
