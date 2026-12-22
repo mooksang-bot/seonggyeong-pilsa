@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-22-17">
+<meta name="app-version" content="2026-12-22-18">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -626,6 +626,39 @@ body:has(#gate:not([hidden]))::before{display:none}
   text-shadow:0 2px 8px rgba(90,50,0,.9),0 0 4px rgba(90,50,0,.9)}
 #gateStep2{z-index:6}
 #gatePw,#gateEnter,#gateBack{pointer-events:auto;touch-action:manipulation}
+
+/* ===== 그림 속 자리에서 바로 입력 + 입장하기 네온 (2026-12-22-18) =====
+   이름 입력칸을 배경 그림의 이름표(가로 17.5~82.3%, 세로 73.8~79.8%)에
+   정확히 겹치고, 비어 있을 때는 투명하게 두어 그림 속
+   "이름을 입력하세요" 글씨가 그대로 보이게 한다. 이름을 쓰면
+   이름표와 같은 크림색이 깔려 그림 글자를 덮고 그 자리에 입력된다.
+   입장하기 박스는 그림 속 주황 버튼(가로 31.6~68.4%, 세로 82.8~90.2%)에
+   겹쳐 입체 광택·그림자를 더하고, 누르면 네온빛이 녹색으로 변한다. */
+#gateStep1 .gate-name-wrap{left:17.5%;right:17.7%;top:73.8%;height:6%}
+#gateName{background:transparent!important;border-radius:12px!important;
+  box-shadow:none!important;caret-color:#5da244}
+#gateName::placeholder{color:transparent!important;opacity:0!important}
+#gateName:not(:placeholder-shown){
+  background:linear-gradient(180deg,#fff9ec,#fdf0d8)!important;
+  box-shadow:inset 0 2px 6px rgba(180,130,70,.16)!important}
+#gateName:focus{box-shadow:inset 0 0 0 3px rgba(120,205,90,.85),0 0 20px rgba(140,230,110,.75)!important}
+#gateStart{left:31.6%;right:31.6%;top:82.8%;height:7.4%;
+  background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,0) 46%,rgba(190,95,0,.14))!important;
+  border:2px solid rgba(255,225,170,.75)!important;
+  box-shadow:0 6px 0 rgba(165,82,0,.55),0 14px 26px rgba(120,60,0,.45),
+    inset 0 4px 0 rgba(255,255,255,.8),inset 0 -8px 14px rgba(190,95,0,.30)!important;
+  transition:transform .12s ease,box-shadow .12s ease,background .12s ease,border-color .12s ease}
+#gateStart:hover{filter:brightness(1.05);
+  box-shadow:0 7px 0 rgba(165,82,0,.55),0 16px 30px rgba(120,60,0,.5),0 0 22px rgba(255,190,80,.65),
+    inset 0 4px 0 rgba(255,255,255,.85),inset 0 -8px 14px rgba(190,95,0,.30)!important}
+#gateStart:active,#gateStart:disabled{
+  transform:translateY(4px) scale(.985);
+  background:radial-gradient(ellipse 120% 130% at 50% 30%,rgba(190,255,170,.75),rgba(80,220,90,.55) 55%,rgba(25,160,60,.55))!important;
+  border-color:#7dff8a!important;
+  box-shadow:0 2px 0 rgba(20,120,45,.8),0 0 18px rgba(80,255,110,.95),0 0 42px rgba(60,230,90,.8),
+    inset 0 3px 0 rgba(255,255,255,.9),inset 0 -8px 16px rgba(15,140,50,.55)!important}
+#gateStart:focus-visible{outline:3px solid rgba(125,255,138,.95);outline-offset:3px}
+.gate-msg{top:69.6%}
 </style>
 </head>
 <body>
