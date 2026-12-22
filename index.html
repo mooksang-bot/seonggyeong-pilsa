@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-22-61">
+<meta name="app-version" content="2026-12-22-62">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -1098,6 +1098,47 @@ body.teachers-full .teachers-roster{top:4px;
   body.teachers-full .teachers-roster{
     padding-top:calc(env(safe-area-inset-top,0px) + 16px)}
 }
+
+/* ===== 교사 정보 창 한 화면 꽉 채우기 (2026-12-22-62) =====
+   모든 창 공통 규칙: 스마트폰 한 화면에 내용·수정하기·저장하기
+   버튼·아래 5개 아이콘까지 스크롤 없이 모두 보이게 합니다. */
+.td-actions .btn.edit{background:radial-gradient(ellipse 110% 80% at 50% -18%,rgba(255,255,255,.95),rgba(255,255,255,0) 52%),linear-gradient(180deg,#e3d4ff,#b79ced 52%,#8a6fd6);
+  box-shadow:0 8px 0 #6a4fb0,0 18px 28px rgba(130,100,200,.42),inset 0 4px 0 rgba(255,255,255,.85),inset 0 -10px 16px rgba(80,50,140,.28)}
+.td-fields>div{min-width:0}
+.td-fields label{white-space:nowrap}
+.td-fields input{min-width:0;max-width:100%}
+@media (max-width:1023px){
+  #teacherDetail{overflow:hidden;
+    padding:calc(env(safe-area-inset-top,0px) + 6px) 8px
+      calc(env(safe-area-inset-bottom,0px) + 86px)}
+  .td-card{height:100%;max-width:none;display:flex;flex-direction:column;
+    align-items:center;justify-content:space-evenly;overflow:hidden;border-radius:28px;
+    padding:10px 14px 8px}
+  .td-photo{width:clamp(96px,19dvh,150px);flex:none}
+  .td-name{font-size:30px;margin:4px 0 0;line-height:1.15}
+  .td-role{font-size:20px;margin:0;line-height:1.2}
+  .td-grade-chip{margin-top:3px;padding:1px 14px;font-size:18px}
+  .td-photo-btns{margin:7px 0 2px;gap:6px;flex-wrap:nowrap}
+  .td-photo-btns label,.td-photo-btns button{font-size:17px;
+    padding:6px 14px;white-space:nowrap}
+  .td-fields{width:100%;margin-top:4px;
+    grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:6px 10px}
+  .td-fields label{font-size:18px;line-height:1.2}
+  .td-fields input{margin-top:2px;padding:7px 11px;min-height:42px;
+    border-radius:15px;font-size:18px;min-height:48px}
+  .td-actions{width:100%;margin-top:9px;gap:8px}
+  .td-actions .btn{font-size:19px;padding:10px 2px;border-radius:999px;
+    white-space:nowrap;line-height:1.2}
+  .td-msg{min-height:20px;margin:5px 0 0;font-size:16px;line-height:1.2}
+  .td-note{margin:0;font-size:14px;line-height:1.2;white-space:nowrap}
+}
+@media (max-width:1023px) and (max-height:700px){
+  .td-photo{width:clamp(68px,13dvh,92px)}
+  .td-name{font-size:26px}
+  .td-role{font-size:18px}
+  .td-fields input{min-height:38px;padding:5px 10px;font-size:17px}
+  .td-actions .btn{font-size:18px;padding:8px 2px}
+}
 </style>
 </head>
 <body>
@@ -1270,6 +1311,7 @@ fill.setAttribute("aria-hidden","true");stage.insertBefore(fill,stage.firstChild
     </div>
     <div class="td-actions">
       <button type="button" class="btn sky" id="tdBack">← 선생님들</button>
+      <button type="button" class="btn edit" id="tdEdit">✏️ 수정하기</button>
       <button type="button" class="btn green" id="tdSave">💾 저장하기</button>
     </div>
     <p class="td-msg" id="tdMsg"></p>
@@ -2108,6 +2150,7 @@ document.addEventListener("click",function(e){
   if(b)openDetail(b.dataset.teacher);
 });
 $("tdBack").addEventListener("click",function(){closeDetail()});
+$("tdEdit").addEventListener("click",function(){$("tdMsg").textContent="✏️ 수정할 내용을 입력하고 저장하기를 눌러 주세요";var n=$("tdName");n.focus();n.select();});
 $("tdSave").addEventListener("click",function(){
   if(!current)return;
   var p=prof(current);
