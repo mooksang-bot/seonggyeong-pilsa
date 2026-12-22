@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-22-55">
+<meta name="app-version" content="2026-12-22-56">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -987,6 +987,21 @@ body.teachers-full .teachers-roster::-webkit-scrollbar{display:none}
 .td-note{font-family:'Gaegu';font-weight:700;font-size:16px;color:#8a6d4a;margin:2px 0 0}
 @media (max-width:430px){.td-fields{grid-template-columns:1fr 1fr;gap:6px 8px}
   .td-name{font-size:32px}.td-photo{width:min(150px,42vw)}}
+
+/* ===== 스마트폰 배경 꽉 채우기·하단 아이콘 15% 축소 (2026-12-22-56) =====
+   마스터님 지시: 스마트폰에서 위아래 빈 띠 없이 전부 배경으로 보이게 하고,
+   동그란 아이콘 크기를 15% 줄입니다.
+   홈 그림은 좌우 다람쥐·새가 잘리지 않게 화면 크기에 맞춰 늘려 꽉 채우고,
+   입장 그림도 같은 방식으로 화면 전체를 채웁니다(이름표·입장하기 자리 % 유지).
+   다른 화면 배경은 이미 cover로 화면 전체를 채우는 것을 확인했습니다. */
+@media (max-width:1023px){
+  .wrap.bg-home::after{background-size:100% 100%}
+  .gate-art{width:100vw;height:100dvh}
+  #birdMusicBtn{--home-img-w:100vw;--home-img-h:100dvh;
+    left:calc(50vw + .3800*var(--home-img-w))}
+}
+.navbtn .ic{width:min(67px,calc(((100vw - 28px)/5 - 4px)*.85));
+  height:min(67px,calc(((100vw - 28px)/5 - 4px)*.85));font-size:36px}
 </style>
 </head>
 <body>
