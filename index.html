@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-22-47">
+<meta name="app-version" content="2026-12-22-48">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -852,6 +852,25 @@ nav { bottom:7vh;padding-bottom:0 }
 @media (prefers-reduced-motion:reduce){
   .navbtn.on .ic::before,.navbtn.on .ic::after{animation:none}
 }
+
+/* ===== 선생님들 배경 화면 꽉 차게 (2026-12-22-48) =====
+   필사노트(선생님들) 화면에서는 두 번째 그림이 화면 전체를 채우고,
+   뒤에 다른 화면이 비치지 않습니다. 명단은 그림 아래쪽 빈 공간 위에,
+   아래 5개 아이콘은 그대로 그 위에 보입니다. */
+body.teachers-full{background:#7fae56}
+body.teachers-full .wrap{max-width:none;width:100vw;
+  background-image:var(--teachers-img)!important;
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+  box-shadow:none}
+body.teachers-full .tabs{max-width:520px;margin-left:auto;margin-right:auto}
+body.teachers-full #writeNote .card{background:none;border:0;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;margin:0;padding:0}
+body.teachers-full #writeNote h2{display:none}
+body.teachers-full .teachers-bg{position:static;margin:0;border:0;box-shadow:none;overflow:visible}
+body.teachers-full .teachers-bg>img{display:none}
+body.teachers-full .teachers-roster{position:fixed;left:50%;right:auto;
+  transform:translateX(-50%);width:min(500px,92vw);
+  bottom:calc(7vh + 96px);z-index:15}
 </style>
 </head>
 <body>
@@ -1154,11 +1173,15 @@ function setStatus(t){var el=$("setStatus");if(el)el.textContent=t}
 function setWriteTab(tab){
   $("writeDo").hidden=(tab!=="do");$("writeNote").hidden=(tab!=="note");
   $("tabDo").classList.toggle("on",tab==="do");$("tabNote").classList.toggle("on",tab==="note");
+  /* 선생님들 화면: 그림이 화면 전체 배경이 됩니다 */
+  var timg=document.querySelector(".teachers-bg>img");
+  if(timg)document.body.style.setProperty("--teachers-img",'url("'+timg.src+'")');
+  document.body.classList.toggle("teachers-full",tab==="note");
 }
 function show(view,sub){
   ["home","write","stamp","friend","set"].forEach(function(v){$("view-"+v).hidden=(v!==view)});
   document.querySelectorAll(".navbtn").forEach(function(b){b.classList.toggle("on",b.dataset.view===view)});
-  if(view==="write")setWriteTab(sub||"do");
+  if(view==="write")setWriteTab(sub||"do");else document.body.classList.remove("teachers-full");
   window.scrollTo({top:0,behavior:"smooth"});
 }
 $("nav").addEventListener("click",function(e){var b=e.target.closest(".navbtn");if(!b)return;
