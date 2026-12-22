@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-22-3">
+<meta name="app-version" content="2026-12-22-4">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -168,6 +168,43 @@ nav{left:50%;right:auto;transform:translateX(-50%);width:min(520px,100vw);paddin
 .gate{background-size:cover;background-position:center}
 .gate .box{background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,248,231,.9))}
 .tabs .tab{background:rgba(255,255,255,.9)}
+
+/* ===== 작은 글씨 50% 키우기 (2026-12-22-4) =====
+   제목·말씀·큰 버튼은 그대로 두고, 20px 이하 안내·목록·버튼 아래 글씨를 1.5배로 키웁니다. */
+body::before{font-size:22.5px;letter-spacing:6px}
+.sign p{font-size:24px;line-height:1.15;white-space:normal;overflow:visible;text-overflow:clip}
+section{padding-top:100px;padding-bottom:158px}
+.label{font-size:30px;line-height:1.25}
+.ref{font-size:28.5px;line-height:1.35}
+.btn.small{font-size:28.5px;line-height:1.25;padding:13px 10px;overflow-wrap:anywhere}
+.stat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;border-radius:24px;padding:8px 3px}
+.stat span{font-size:21px;line-height:1.2;margin-left:0;overflow-wrap:anywhere}
+.msg{font-size:30px;line-height:1.4;min-height:42px}
+.cal .dow{font-size:24px}
+.cal .day{font-size:27px}
+.friend b{font-size:30px;line-height:1.3}
+.friend .meta{font-size:24px;line-height:1.35}
+.friend p{font-size:30px}
+.tstamp{font-size:24px}
+.tbtn{font-size:24px;padding:8px 18px}
+.navbtn{font-size:22.5px;line-height:1.05;min-width:0}
+.navbtn .lbl{display:block;white-space:nowrap;letter-spacing:-2.5px;transform:scaleX(.86)}
+.navbtn.on span.lbl{padding:1px 4px}
+.navbtn.on::after{width:30px;height:30px;font-size:22.5px;line-height:30px;top:-6px;right:2px}
+.status{font-size:24px;line-height:1.4}
+input[type=file]{font-size:27px}
+.tab{font-size:30px;line-height:1.2;padding:12px 2px;overflow-wrap:anywhere}
+.tab.on::after{width:32px;height:32px;font-size:24px;line-height:32px}
+.rank .who{min-width:0;overflow-wrap:anywhere}
+.rank .cnt{font-size:25.5px;line-height:1.35}
+.mebadge{font-size:22.5px}
+.rowline{font-size:28.5px;line-height:1.35;flex-wrap:wrap}
+.rowline .grow{min-width:min(220px,100%);overflow-wrap:anywhere}
+.delbtn{font-size:22.5px;padding:7px 16px}
+.hint{font-size:25.5px}
+.preview{font-size:27px}
+#view-home{justify-content:flex-start}
+#view-home .card{margin-top:auto}
 </style>
 </head>
 <body>
@@ -177,7 +214,7 @@ nav{left:50%;right:auto;transform:translateX(-50%);width:min(520px,100vw);paddin
   <div class="box card">
     <div style="font-size:64px">🐰✏️🌳</div>
     <h2>말씀 숲속 필사 마을에<br>온 걸 환영해요!</h2>
-    <p style="font-size:20px;font-weight:700">이름만 넣으면 바로 시작할 수 있어요.<br>가입도, 로그인도 없어요.</p>
+    <p style="font-size:30px;line-height:1.4;font-weight:700">이름만 넣으면 바로 시작할 수 있어요.<br>가입도, 로그인도 없어요.</p>
     <input type="text" id="gateName" placeholder="내 이름" maxlength="12" autocomplete="off" list="childNames">
     <datalist id="childNames"></datalist>
     <button class="btn green" id="gateStart">🌱 마을로 들어가기</button>
@@ -277,7 +314,7 @@ nav{left:50%;right:auto;transform:translateX(-50%);width:min(520px,100vw);paddin
       <button class="btn sky small" id="saveName">이름 저장하기</button>
       <button class="btn small" id="musicToggle">🎵 배경음악 켜기/끄기</button>
       <p class="status" id="setStatus"></p>
-      <p style="font-size:17px;font-weight:700;text-align:center">카톡 링크를 누르면 가입·로그인 없이<br>스마트폰으로 바로 들어올 수 있어요 📱</p>
+      <p style="font-size:25.5px;line-height:1.45;font-weight:700;text-align:center">카톡 링크를 누르면 가입·로그인 없이<br>스마트폰으로 바로 들어올 수 있어요 📱</p>
     </div>
     <div class="card lockbox">
       <h2>🦉 전도사님 마스터 권한</h2>
