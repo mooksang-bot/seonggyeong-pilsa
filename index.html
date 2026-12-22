@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-22-20">
+<meta name="app-version" content="2026-12-22-21">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -679,6 +679,23 @@ body:has(#gate:not([hidden]))::before{display:none}
 #gateStart{left:31.43%!important;right:auto!important;top:84.04%!important;
   width:37.14%!important;height:6.82%!important;min-width:0!important;min-height:0!important;
   margin:0!important;padding:0!important;box-sizing:border-box!important}
+
+/* ===== 이름 안내 글자 한 글자씩 반복 (2026-12-22-21) =====
+   그림 속 고정 글자를 덮고, 같은 자리에서 "이름을 입력하세요"가
+   한 글자씩 나타났다 사라지기를 반복한다. 안내 글자는 클릭을
+   가로채지 않으므로 마우스·손가락으로 누르면 바로 입력칸에 닿는다. */
+#gateStep1 .gate-name-wrap{overflow:hidden;border-radius:12px}
+#gateNameHint{position:absolute;inset:0;z-index:2;display:none;align-items:center;justify-content:center;
+  pointer-events:none;white-space:pre;text-align:center;color:#8a6a4b;
+  font-family:'굴림',Gulim,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  font-size:clamp(19px,5.4cqw,30px);font-weight:700;letter-spacing:0;
+  background:linear-gradient(180deg,#fff9ec,#fdf0d8)}
+#gateNameHint::after{content:"";width:3px;height:1.15em;margin-left:3px;border-radius:99px;
+  background:#5da244;animation:gateHintCaret .8s steps(1,end) infinite}
+#gateStep1 .gate-name-wrap.hint-on #gateNameHint{display:flex}
+#gateStep1 .gate-name-wrap.hint-on #gateName{background:linear-gradient(180deg,#fff9ec,#fdf0d8)!important}
+@keyframes gateHintCaret{0%,45%{opacity:1}46%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#gateNameHint::after{animation:none}}
 </style>
 </head>
 <body>
@@ -695,7 +712,7 @@ body:has(#gate:not([hidden]))::before{display:none}
       <span class="gate-flower f3"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#f78fb3"><ellipse cx="50" cy="24" rx="17" ry="24"/><ellipse cx="76" cy="42" rx="17" ry="24" transform="rotate(72 76 42)"/><ellipse cx="66" cy="74" rx="17" ry="24" transform="rotate(144 66 74)"/><ellipse cx="34" cy="74" rx="17" ry="24" transform="rotate(216 34 74)"/><ellipse cx="24" cy="42" rx="17" ry="24" transform="rotate(288 24 42)"/></g><circle cx="50" cy="50" r="15" fill="#ffe08a"/><circle cx="45" cy="46" r="2.4" fill="#8a5a33"/><circle cx="55" cy="46" r="2.4" fill="#8a5a33"/><path d="M44 54q6 5 12 0" fill="none" stroke="#8a5a33" stroke-width="2.6" stroke-linecap="round"/></svg></span>
       <span class="gate-flower f4"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#f9b8a8"><ellipse cx="50" cy="24" rx="17" ry="24"/><ellipse cx="76" cy="42" rx="17" ry="24" transform="rotate(72 76 42)"/><ellipse cx="66" cy="74" rx="17" ry="24" transform="rotate(144 66 74)"/><ellipse cx="34" cy="74" rx="17" ry="24" transform="rotate(216 34 74)"/><ellipse cx="24" cy="42" rx="17" ry="24" transform="rotate(288 24 42)"/></g><circle cx="50" cy="50" r="15" fill="#ffe08a"/><circle cx="45" cy="46" r="2.4" fill="#8a5a33"/><circle cx="55" cy="46" r="2.4" fill="#8a5a33"/><path d="M44 54q6 5 12 0" fill="none" stroke="#8a5a33" stroke-width="2.6" stroke-linecap="round"/></svg></span>
       <span class="gate-spark s1">✦</span><span class="gate-spark s2">✦</span><span class="gate-spark s3">✦</span>
-      <div class="gate-name-wrap"><span class="bear"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="24" cy="27" r="17" fill="#b5794a"/><circle cx="76" cy="27" r="17" fill="#b5794a"/><circle cx="24" cy="27" r="8" fill="#e8b98d"/><circle cx="76" cy="27" r="8" fill="#e8b98d"/><ellipse cx="50" cy="55" rx="39" ry="36" fill="#c98a56"/><ellipse cx="50" cy="68" rx="20" ry="15" fill="#f3d3ae"/><circle cx="36" cy="51" r="4.5" fill="#4a2d18"/><circle cx="64" cy="51" r="4.5" fill="#4a2d18"/><ellipse cx="50" cy="63" rx="7" ry="5" fill="#6b3f22"/><path d="M50 68v5M50 73q-6 6-12 2M50 73q6 6 12 2" fill="none" stroke="#6b3f22" stroke-width="3" stroke-linecap="round"/><circle cx="27" cy="64" r="6" fill="#f2a0a8" opacity=".65"/><circle cx="73" cy="64" r="6" fill="#f2a0a8" opacity=".65"/></svg></span><input type="text" id="gateName" placeholder="이름을 입력하세요" maxlength="12" autocomplete="off" autocapitalize="off" enterkeyhint="go" aria-label="이름을 입력하세요" list="childNames"></div>
+      <div class="gate-name-wrap"><span class="bear"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="24" cy="27" r="17" fill="#b5794a"/><circle cx="76" cy="27" r="17" fill="#b5794a"/><circle cx="24" cy="27" r="8" fill="#e8b98d"/><circle cx="76" cy="27" r="8" fill="#e8b98d"/><ellipse cx="50" cy="55" rx="39" ry="36" fill="#c98a56"/><ellipse cx="50" cy="68" rx="20" ry="15" fill="#f3d3ae"/><circle cx="36" cy="51" r="4.5" fill="#4a2d18"/><circle cx="64" cy="51" r="4.5" fill="#4a2d18"/><ellipse cx="50" cy="63" rx="7" ry="5" fill="#6b3f22"/><path d="M50 68v5M50 73q-6 6-12 2M50 73q6 6 12 2" fill="none" stroke="#6b3f22" stroke-width="3" stroke-linecap="round"/><circle cx="27" cy="64" r="6" fill="#f2a0a8" opacity=".65"/><circle cx="73" cy="64" r="6" fill="#f2a0a8" opacity=".65"/></svg></span><input type="text" id="gateName" placeholder="이름을 입력하세요" maxlength="12" autocomplete="off" autocapitalize="off" enterkeyhint="go" aria-label="이름을 입력하세요" list="childNames"><span id="gateNameHint" aria-hidden="true"></span></div>
       <datalist id="childNames"></datalist>
       <button type="button" id="gateStart" aria-label="입장하기"><svg class="book" viewBox="0 0 120 84" aria-hidden="true"><path d="M60 18C46 7 28 5 10 10v58c18-5 36-3 50 8 14-11 32-13 50-8V10C92 5 74 7 60 18Z" fill="#fff7e8" stroke="#e8a34d" stroke-width="5" stroke-linejoin="round"/><path d="M60 18v58" stroke="#e8a34d" stroke-width="5"/><path d="M22 24c10-2 20 0 28 5M22 38c10-2 20 0 28 5M22 52c10-2 20 0 28 5M70 29c8-5 18-7 28-5M70 43c8-5 18-7 28-5M70 57c8-5 18-7 28-5" fill="none" stroke="#e9c9a8" stroke-width="4" stroke-linecap="round"/></svg><span>입장하기</span><span class="arrow">→</span></button>
     </div>
@@ -1209,6 +1226,52 @@ function gateEnterVillage(){
   }
   startWithName(pendingName);
 }
+
+/* 첫 화면 이름 안내: 한 글자씩 보이고 사라지기를 반복합니다.
+   입력칸을 누르거나 이름이 들어 있으면 즉시 멈추고 실제 입력만 보입니다. */
+var gateHintTimer=null,gateHintIndex=0,gateHintDeleting=false;
+function gateHintCanShow(){
+  return !$("gate").hidden&&!$("gateStep1").hidden&&
+    document.activeElement!==$("gateName")&&!$("gateName").value;
+}
+function stopGateHint(){
+  if(gateHintTimer){clearTimeout(gateHintTimer);gateHintTimer=null}
+  var wrap=$("gateName").parentElement;
+  if(wrap)wrap.classList.remove("hint-on");
+  $("gateNameHint").textContent="";
+  gateHintIndex=0;gateHintDeleting=false;
+}
+function runGateHint(){
+  if(gateHintTimer||!gateHintCanShow())return;
+  var text="이름을 입력하세요",wrap=$("gateName").parentElement,hint=$("gateNameHint");
+  function step(){
+    gateHintTimer=null;
+    if(!gateHintCanShow()){stopGateHint();return}
+    wrap.classList.add("hint-on");
+    hint.textContent=text.slice(0,gateHintIndex);
+    var delay;
+    if(!gateHintDeleting){
+      if(gateHintIndex<text.length){gateHintIndex++;delay=230}
+      else{gateHintDeleting=true;delay=950}
+    }else{
+      if(gateHintIndex>0){gateHintIndex--;delay=125}
+      else{gateHintDeleting=false;delay=500}
+    }
+    gateHintTimer=setTimeout(step,delay);
+  }
+  step();
+}
+function refreshGateHint(){
+  if(gateHintCanShow())runGateHint();else stopGateHint();
+}
+$("gateName").addEventListener("focus",stopGateHint);
+$("gateName").addEventListener("blur",function(){setTimeout(refreshGateHint,0)});
+$("gateName").addEventListener("input",function(){
+  if($("gateName").value)stopGateHint();
+});
+$("gateName").parentElement.addEventListener("pointerdown",function(){
+  stopGateHint();$("gateName").focus();
+});
 $("gateStart").addEventListener("click",gateToPw);
 $("gateName").addEventListener("keydown",function(e){if(e.key==="Enter")gateToPw()});
 $("gateEnter").addEventListener("click",gateEnterVillage);
@@ -1413,7 +1476,7 @@ $("contentPhoto").addEventListener("change",function(){
 /* ===== 시작 ===== */
 loadLocal();
 $("contentDate").value=todayStr();
-$("setName").value=myName;$("gateName").value=myName;$("gate").hidden=false;
+$("setName").value=myName;$("gateName").value=myName;$("gate").hidden=false;refreshGateHint();
 renderAll();
 remoteReady=remoteLoad().then(renderAll);
 </script>
