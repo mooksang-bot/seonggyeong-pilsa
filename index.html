@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-22-51">
+<meta name="app-version" content="2026-12-22-52">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>세계로 중앙교회 성경 마을</title>
-<link rel="manifest" href="manifest.json?v=2026-12-22-51">
+<link rel="manifest" href="manifest.json?v=2026-12-22-52">
 <!-- 아이콘 자리: icon-192.png / icon-512.png 를 나중에 만들어 같은 폴더에 넣으세요 -->
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2026-12-22-51">
-<link rel="apple-touch-icon" href="icon-192.png?v=2026-12-22-51">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2026-12-22-52">
+<link rel="apple-touch-icon" href="icon-192.png?v=2026-12-22-52">
 <meta name="theme-color" content="#7ec850">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&display=swap" rel="stylesheet">
@@ -867,7 +867,7 @@ body.teachers-full .teachers-roster{position:fixed;left:50%;right:auto;
   transform:translateX(-50%);width:min(500px,92vw);
   bottom:calc(7vh + 96px);z-index:15}
 
-/* ===== 우측 상단 새 음악 버튼 (2026-12-22-51) =====
+/* ===== 우측 상단 새 음악 버튼 (2026-12-22-52) =====
    좌측 상단 스피커를 삭제하고, 마스터님이 고른 2번 새(날개 펼친
    파란·노란 새, 2.5D 픽사 스타일)를 투명하게 잘라 크게 겹쳐
    금빛으로 빛나게 합니다.
@@ -892,6 +892,37 @@ body.teachers-full .teachers-roster{position:fixed;left:50%;right:auto;
 #birdMusicBtn:focus-visible{outline:4px solid rgba(255,214,64,.95);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){
   #birdMusicBtn img,#birdMusicBtn.on img{animation:none}
+}
+
+/* ===== 오른쪽 스마트폰 창 (2026-12-22-52) =====
+   PC처럼 넓은 화면에서는 오른쪽에 스마트폰 모양 창을 항상 띄워
+   변경된 최신 화면이 그 안에 보이게 합니다.
+   스마트폰처럼 좁은 화면에서는 오른쪽 창을 숨깁니다. */
+#phonePreview{display:none}
+@media (min-width:1024px){
+  body.has-phone-preview{padding-right:432px}
+  body.has-phone-preview::before{right:432px}
+  body.has-phone-preview nav{right:432px}
+  body.has-phone-preview .gate{right:432px}
+  body.has-phone-preview.teachers-full .wrap{width:calc(100vw - 432px)}
+  body.has-phone-preview.teachers-full .teachers-roster{left:calc((100vw - 432px)/2)}
+  body.has-phone-preview #birdMusicBtn{
+    --home-img-w:min(calc(100vw - 432px),56.24dvh);
+    left:calc((100vw - 432px)/2 + .4100*var(--home-img-w))}
+  #phonePreview{display:block;position:fixed;right:20px;top:50%;
+    transform:translateY(-50%);z-index:60;
+    width:min(392px,calc(100vw - 560px));
+    height:min(844px,calc(100dvh - 36px));
+    background:#1c1c1e;border:3px solid #3a3a3c;border-radius:48px;
+    padding:12px;box-shadow:0 24px 60px rgba(40,60,30,.45),inset 0 0 0 2px #000}
+  #phonePreview .phone-label{position:absolute;top:-34px;left:0;right:0;
+    text-align:center;font-family:'Jua';font-size:17px;color:#3d6b35;
+    text-shadow:0 1px 0 #fff,0 0 8px rgba(255,255,255,.9)}
+  #phonePreview iframe{width:100%;height:100%;border:0;display:block;
+    border-radius:37px;background:#fff}
+  #phonePreview .phone-notch{position:absolute;top:12px;left:50%;
+    transform:translateX(-50%);width:110px;height:24px;border-radius:999px;
+    background:#1c1c1e;z-index:2;pointer-events:none}
 }
 </style>
 </head>
@@ -1077,7 +1108,7 @@ fetch(location.pathname+"?_check="+now,{cache:"no-store",credentials:"same-origi
 var m=html.match(/name="app-version" content="([^"]+)"/);var v=m?m[1]:"";
 if(v&&newer(v,VERSION)&&!busy()){
 try{if(sessionStorage.getItem("pilsa-tried-ver")===v)return;sessionStorage.setItem("pilsa-tried-ver",v)}catch(e){}
-clearStored().then(function(){location.replace(location.pathname+"?_v="+encodeURIComponent(v)+"-"+Date.now()+location.hash)})}}).catch(function(){checking=false})}
+clearStored().then(function(){var pv=new URLSearchParams(location.search).get("preview")==="phone"?"preview=phone&":"";location.replace(location.pathname+"?"+pv+"_v="+encodeURIComponent(v)+"-"+Date.now()+location.hash)})}}).catch(function(){checking=false})}
 check();
 document.addEventListener("visibilitychange",function(){if(!document.hidden)check()});
 window.addEventListener("focus",check);
@@ -1736,6 +1767,72 @@ remoteReady=remoteLoad().then(renderAll);
   if(nav)nav.addEventListener("click",function(e){
     var b=e.target.closest(".navbtn");if(b)bg(b.dataset.view);
   });
+})();
+</script>
+
+<script>
+/* 오른쪽 스마트폰 창: 넓은 화면에서만 같은 앱을 오른쪽 창에 띄웁니다.
+   창 안 화면(?preview=phone)에서는 다시 만들지 않아 무한 반복이 없습니다. */
+(function(){
+  var params=new URLSearchParams(location.search);
+  var isPreview=params.get("preview")==="phone";
+  if(isPreview){
+    document.body.classList.add("in-phone-preview");
+    var gate=document.getElementById("gate");
+    if(gate)gate.hidden=true;
+    window.addEventListener("message",function(e){
+      if(e.origin!==location.origin)return;
+      var d=e.data||{};
+      if(d.type!=="pilsa-preview-sync")return;
+      if(gate)gate.hidden=true;
+      if(d.view){
+        var b=document.querySelector('.navbtn[data-view="'+d.view+'"]');
+        if(b)b.click();
+      }
+    });
+    return;
+  }
+  var frame=null,aside=null;
+  function currentView(){
+    var on=document.querySelector(".navbtn.on");
+    return on?on.dataset.view:"home";
+  }
+  function sync(){
+    if(frame&&frame.contentWindow){
+      frame.contentWindow.postMessage(
+        {type:"pilsa-preview-sync",view:currentView()},location.origin);
+    }
+  }
+  function ensure(){
+    if(aside)return;
+    aside=document.createElement("aside");
+    aside.id="phonePreview";
+    aside.setAttribute("aria-label","스마트폰 화면 미리보기");
+    var label=document.createElement("div");
+    label.className="phone-label";
+    label.textContent="📱 스마트폰 화면";
+    var notch=document.createElement("div");
+    notch.className="phone-notch";
+    frame=document.createElement("iframe");
+    frame.title="스마트폰 화면";
+    var v=(document.querySelector('meta[name="app-version"]')||{}).content||"";
+    frame.src=location.pathname+"?preview=phone&_v="+encodeURIComponent(v);
+    frame.addEventListener("load",function(){setTimeout(sync,300)});
+    aside.appendChild(label);
+    aside.appendChild(notch);
+    aside.appendChild(frame);
+    document.body.appendChild(aside);
+    document.body.classList.add("has-phone-preview");
+  }
+  function check(){
+    if(window.matchMedia("(min-width:1024px)").matches)ensure();
+  }
+  check();
+  window.addEventListener("resize",check);
+  var nav=document.getElementById("nav");
+  if(nav)nav.addEventListener("click",function(){setTimeout(sync,60)});
+  var start=document.getElementById("gateStart");
+  if(start)start.addEventListener("click",function(){setTimeout(sync,120)});
 })();
 </script>
 </body>
