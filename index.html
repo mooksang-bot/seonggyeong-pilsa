@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-22-52">
+<meta name="app-version" content="2026-12-22-53">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -90,8 +90,6 @@ box-shadow:0 6px 0 rgba(0,0,0,.18),inset 0 4px 0 rgba(255,255,255,.65),inset 0 -
 .navbtn:active .ic{transform:translateY(4px) scale(.96)}
 .navbtn.on .ic{transform:translateY(-6px) scale(1.1)}
 .navbtn.on span.lbl{background:#fff;border-radius:999px;padding:1px 10px;box-shadow:0 3px 8px rgba(0,0,0,.15)}
-.navbtn.on::after{content:"✓";position:absolute;top:-4px;right:8px;width:22px;height:22px;border-radius:50%;
-background:radial-gradient(circle at 35% 30%,#b6f09c,#37b24d);color:#fff;font-size:15px;line-height:22px;box-shadow:0 3px 6px rgba(0,0,0,.25)}
 .ic-home{background:linear-gradient(180deg,#ffb3c9,#ff7ba9)}.ic-write{background:linear-gradient(180deg,#9be15d,#58b368)}
 .ic-stamp{background:linear-gradient(180deg,#ffe08a,#ffc94d)}.ic-friend{background:linear-gradient(180deg,#a5ddf5,#6ec6e8)}
 .ic-set{background:linear-gradient(180deg,#d3b8f7,#b388e8)}
@@ -185,7 +183,6 @@ section{padding-top:100px;padding-bottom:158px}
 .navbtn{font-size:22.5px;line-height:1.05;min-width:0}
 .navbtn .lbl{display:block;white-space:nowrap;letter-spacing:-2.5px;transform:scaleX(.86)}
 .navbtn.on span.lbl{padding:1px 4px}
-.navbtn.on::after{width:30px;height:30px;font-size:22.5px;line-height:30px;top:-6px;right:2px}
 .status{font-size:24px;line-height:1.4}
 input[type=file]{font-size:27px}
 .tab{font-size:30px;line-height:1.2;padding:12px 2px;overflow-wrap:anywhere}
@@ -840,7 +837,6 @@ nav { bottom:7vh;padding-bottom:0 }
   box-shadow:0 0 10px rgba(0,255,150,.9),0 0 24px rgba(0,229,255,.65),
     inset 0 0 12px rgba(0,255,150,.55);
   animation:neonPulse 1.6s ease-in-out infinite}
-.navbtn.on::after{z-index:3}
 @keyframes neonSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @keyframes neonPulse{0%,100%{opacity:.55;transform:scale(1)}
   50%{opacity:1;transform:scale(1.045)}}
