@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-22-8">
+<meta name="app-version" content="2026-12-22-9">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -236,6 +236,13 @@ box-shadow:0 6px 0 #2c7a3e,0 12px 22px rgba(80,170,90,.45),inset 0 3px 0 rgba(25
 #gateEnter:active{transform:translateY(4px);box-shadow:0 2px 0 #2c7a3e}
 .gate-back{margin-top:10px;border:0;background:none;cursor:pointer;font-family:'Jua';font-size:19px;color:#a07a4a;text-decoration:underline}
 .gate-pw .pwmsg{min-height:26px;font-size:19px;font-weight:700;color:#d64570;margin-top:6px}
+
+/* ===== 입력 글자 굴림체·입장하기 동화책체 (2026-12-22-9) ===== */
+input,textarea,select{font-family:'굴림',Gulim,'Apple SD Gothic Neo','Malgun Gothic',sans-serif!important;letter-spacing:0;line-height:1.5}
+input::placeholder,textarea::placeholder{font-family:'굴림',Gulim,'Apple SD Gothic Neo','Malgun Gothic',sans-serif!important;letter-spacing:0;opacity:.75}
+#gateName,#gatePw{font-family:'굴림',Gulim,'Apple SD Gothic Neo','Malgun Gothic',sans-serif!important}
+#gatePw{letter-spacing:2px}
+#gateStart,#gateEnter{font-family:'Jua','Gaegu',sans-serif!important}
 </style>
 </head>
 <body>
