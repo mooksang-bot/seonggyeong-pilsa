@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-22-40">
+<meta name="app-version" content="2026-12-22-41">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -802,6 +802,14 @@ body:has(#gate:not([hidden]))::before{display:none}
 .grade-group:nth-child(6n+4) .grade-name{background:#e3f4ff;border-color:#a9dcf5}
 .grade-group:nth-child(6n+5) .grade-name{background:#f1eaff;border-color:#d2c2f5}
 .grade-group:nth-child(6n) .grade-name{background:#ffe9df;border-color:#ffc7ab}
+
+/* ===== 하단 메뉴 큰 박스 삭제·아이콘 50% 확대 (2026-12-22-41) =====
+   큰 네모 박스 배경·테두리·그림자를 없애고 동그라미 아이콘과 글자만 남깁니다.
+   아이콘은 기존 48px의 1.5배인 72px로 키우되, 좁은 화면에서는 화면 너비에 맞춰 줄입니다. */
+.navin{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0;padding:0;gap:2px}
+.navbtn .ic{width:min(72px,calc((100vw - 28px)/5 - 4px));height:min(72px,calc((100vw - 28px)/5 - 4px));font-size:38px}
+.navbtn .lbl{text-shadow:0 1px 0 rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.95),0 2px 6px rgba(255,255,255,.8)}
+.navbtn.on span.lbl{text-shadow:none}
 </style>
 </head>
 <body>
