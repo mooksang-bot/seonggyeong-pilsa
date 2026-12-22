@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-22-19">
+<meta name="app-version" content="2026-12-22-20">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -672,6 +672,13 @@ body:has(#gate:not([hidden]))::before{display:none}
   background:linear-gradient(180deg,#fff9ec,#fdf0d8)!important;
   box-shadow:inset 0 0 0 3px rgba(46,160,67,.9),0 0 20px rgba(140,230,110,.8)!important}
 #gateStart{left:31.6%;right:31.8%;top:84.1%;height:6.5%;box-sizing:border-box}
+
+/* ===== 투명 동그란 박스 = 주황 입장하기 박스 (2026-12-22-20) =====
+   그림(560x996) 속 주황 박스 픽셀 실측: x 176~384, y 837~905.
+   투명 박스를 같은 위치·같은 크기로 고정한다. */
+#gateStart{left:31.43%!important;right:auto!important;top:84.04%!important;
+  width:37.14%!important;height:6.82%!important;min-width:0!important;min-height:0!important;
+  margin:0!important;padding:0!important;box-sizing:border-box!important}
 </style>
 </head>
 <body>
