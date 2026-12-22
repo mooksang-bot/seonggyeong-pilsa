@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-22-60">
+<meta name="app-version" content="2026-12-22-61">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -1091,6 +1091,13 @@ body.teachers-full .teachers-roster{top:4px;
     padding-top:calc(env(safe-area-inset-top,0px) + 48px)}
   body.teachers-full .ticon-title{margin-top:6px}
 }
+
+/* ===== 부엉이와 선생님 글자 삭제 (2026-12-22-61) =====
+   맨 위 제목을 없애고, 그만큼 선생님 아이콘이 위로 올라옵니다. */
+@media (max-width:1023px){
+  body.teachers-full .teachers-roster{
+    padding-top:calc(env(safe-area-inset-top,0px) + 16px)}
+}
 </style>
 </head>
 <body>
@@ -2052,7 +2059,7 @@ function gradeLine(t){
 function renderRoster(){
   var el=$("teacherIconRoster");if(!el)return;
   var main=TEACHERS[0],sub=TEACHERS[1],rest=TEACHERS.slice(2);
-  var h='<p class="ticon-title">🦉 선생님</p>';
+  var h='';
   h+='<button type="button" class="ticon-btn ticon-main" data-teacher="'+main.id+'" aria-label="'+esc(dispName(main))+' 선생님 정보 보기"><img src="'+main.img+'" alt=""><br><span class="ticon-ribbon">'+esc(dispName(main))+' 전도사님</span>'+gradeLine(main)+'</button><br>';
   h+='<button type="button" class="ticon-btn ticon-sub" data-teacher="'+sub.id+'" aria-label="'+esc(dispName(sub))+' 선생님 정보 보기"><img src="'+sub.img+'" alt=""><br><span class="ticon-ribbon">부장 '+esc(dispName(sub))+' 장로님</span>'+gradeLine(sub)+'</button>';
   h+='<p class="ticon-head">🌸 교사 🌸</p><div class="ticon-grid">';
