@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="2026-12-22-34">
+<meta name="app-version" content="2026-12-22-35">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -733,6 +733,20 @@ body:has(#gate:not([hidden]))::before{display:none}
 
 /* ===== 개인 비밀번호 입력창 없음 (2026-12-22-26) =====
    이름 입력 후 입장하기를 누르면 바로 마을로 입장합니다. */
+
+/* ===== 홈 화면 좌우 확장 (2026-12-22-35) =====
+   마스터님 지시: 다람쥐와 새가 잘리지 않게 화면을 좌우로 확장.
+   기존에는 .wrap(최대 520px) 배경을 cover로 채워, 화면 비율이 그림(560x996)과
+   다르면 좌우가 잘려 오른쪽 다람쥐·새가 화면 밖으로 나갔다.
+   홈에서는 그림을 화면 전체 폭으로 넓혀 contain으로 그림 전체가 보이게 하고,
+   남는 자리는 입장 화면과 같은 방식으로 같은 그림을 흐리게 늘려 채운다.
+   다른 창(필사노트·도장·친구·설정) 배경과 기능은 기존 그대로 둔다. */
+.wrap.bg-home{background-image:none!important;box-shadow:none}
+.wrap.bg-home::before,.wrap.bg-home::after{content:"";position:fixed;pointer-events:none;
+  background-image:var(--bg-img);background-repeat:no-repeat;background-position:center}
+.wrap.bg-home::before{inset:-48px;z-index:-2;background-size:cover;
+  filter:blur(30px) brightness(.92) saturate(1.15)}
+.wrap.bg-home::after{inset:0;z-index:-1;background-size:contain}
 </style>
 </head>
 <body>
@@ -1474,7 +1488,9 @@ remoteReady=remoteLoad().then(renderAll);
     var img=sec?sec.querySelector("img.hero,img.banner"):null;
     if(!img){var home=document.querySelector("#view-home img.hero");img=home;}
     if(img&&wrap){
+      wrap.style.setProperty("--bg-img",'url("'+img.src+'")');
       wrap.style.backgroundImage='url("'+img.src+'")';
+      wrap.classList.toggle("bg-home",view==="home");
     }
     if(sec)sec.scrollTop=0;
   }
